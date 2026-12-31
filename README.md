@@ -2,6 +2,8 @@
 
 An MCP server that lets an AI assistant answer questions about my own Garmin training data. It reads the Garmin Connect Personal API live, does the calculations itself, and returns finished figures for the assistant to interpret.
 
+It runs in Azure, and I use it from ChatGPT on my phone.
+
 This is a personal, single-user project. It is not affiliated with, endorsed by or supported by Garmin.
 
 If you want to use the code yourself:
@@ -38,9 +40,9 @@ The assistant did not calculate these figures. The comparison comes from `get_ac
 
 ## Architecture
 
-![Architecture diagram. The AI assistant signs in with Microsoft Entra ID and gets an access token. It calls the MCP server in Azure Container Apps, which validates the token, allows one user and runs one of five read-only tools. The tools use a Garmin client, which requests JSON and FIT files from the Garmin Connect Personal API, and a calculation module. Finished figures go back to the assistant.](docs/ppi-architecture.svg)
+![Architecture diagram. The AI assistant, ChatGPT on a phone or in a browser, signs in with Microsoft Entra ID and gets an access token. It sends a tool call with the token over MCP to a .NET 10 server in Azure Container Apps. The server validates the token, allows one user and runs one of five tools: list_activities, get_training_summary, get_activity, get_activity_details or get_heart_rate_zones. The tools use a calculation module and a Garmin client. The client reads the Garmin API key from the secrets and requests JSON and FIT files from the Garmin Connect Personal API, which gets its data from a Garmin watch. Finished figures go back to the assistant as JSON. The server is deployed by script from a private container image on GitHub.](docs/ppi-architecture.svg)
 
-The sign-in happens when the connector is set up and when the token expires, not for every question.
+The sign-in happens when the connector is set up, not for every question.
 
 | Path | Content |
 |---|---|
@@ -175,7 +177,7 @@ None of these exist yet.
 
 ## How it was built
 
-I built this with Claude Code. The design decisions, the requirements and the verification of the results are mine. The instructions Claude Code worked under are in [CLAUDE.md](CLAUDE.md).
+I planned this with Claude and built it with Claude Code. I set the requirements, chose between the options, and checked the results against Garmin Connect and my own runs. The instructions Claude Code worked under are in [CLAUDE.md](CLAUDE.md).
 
 ## Licence
 
