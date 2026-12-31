@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+.idea/
+probe-output/
+data/
+*.fit
+*.db
+*.db-shm
+*.db-wal
+secrets.json
+.env
+
+# Own values for the scripts in infra/
+infra/settings.sh
