@@ -18,25 +18,25 @@ I used to send screenshots of my runs to ChatGPT and ask what it thought. The as
 
 ## Example
 
-All figures below are **synthetic**. They show the kind of question the tools are built for and are not from a real run.
+All figures below are **synthetic**. The question is a type I really ask.
 
-> **Question:** Why was my latest run slower than usual?
+> **Question:** I want to run a faster half marathon this spring. Look at my last eight weeks and my longest run. What should I change?
 >
-> **Answer:** The run was 8.00 km in 52:00, on average 6:30 min/km. That is 18 s/km slower than the median of your five previous similar runs (6:12 min/km). The average includes three walking breaks, 6:00 in total. Without them you ran 7.50 km at 6:08 min/km. The earlier runs may also include walking, so the two paces are not directly comparable.
+> **Answer:** You need more regular running before you need harder running.
+>
+> - **Volume:** 52 km in 9 runs. Your best week was 18 km, but the last four weeks have only one run.
+> - **Longest run:** 9.0 km at 6:07 min/km looks like a steady long run, but it was not. It had four fast segments, 3.0 km at 4:40 min/km, and 10 minutes of walking. It was closer to an interval session.
+>
+> You already have speed. What is missing is steady distance. I would first build up to three easy runs a week, then lengthen one of them, and only then add one faster session. I cannot see your sleep or HRV, so take your own recovery into account.
 
-The assistant did not calculate these figures. The comparison comes from `get_activity`, and the split between running and walking from `get_activity_details`:
+| Part of the answer | Where it comes from |
+|---|---|
+| Volume and weeks | `get_training_summary` |
+| Finding the longest run | `list_activities` |
+| Fast segments and walking | `get_activity_details` |
+| The advice | The assistant. It is an interpretation, not a calculation |
 
-```json
-{
-  "totalsByType": {
-    "run":  { "segments": 4, "durationHms": "0:46:00", "distanceKm": 7.5, "averagePace": "6:08 min/km", "averageHeartRateBpm": 149 },
-    "walk": { "segments": 3, "durationHms": "0:06:00", "distanceKm": 0.5, "averagePace": "12:00 min/km", "averageHeartRateBpm": 128 },
-    "runningWithoutWalking": { "segments": 4, "durationHms": "0:46:00", "distanceKm": 7.5, "averagePace": "6:08 min/km", "averageHeartRateBpm": 149 }
-  }
-}
-```
-
-(Synthetic, and shortened: the full result also has segments, kilometre splits, pauses, a curve and notes.)
+The average pace alone would have hidden what kind of run it was.
 
 ## Architecture
 
