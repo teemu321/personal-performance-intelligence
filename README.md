@@ -38,28 +38,9 @@ The assistant did not calculate these figures. The comparison comes from `get_ac
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    Client["AI assistant<br/>(MCP client)"]
-    Entra["Microsoft Entra ID"]
-    Garmin["Garmin Connect<br/>Personal API"]
+![Architecture diagram. The AI assistant signs in with Microsoft Entra ID and gets an access token. It calls the MCP server in Azure Container Apps, which validates the token, allows one user and runs one of five read-only tools. The tools use a Garmin client, which requests JSON and FIT files from the Garmin Connect Personal API, and a calculation module. Finished figures go back to the assistant.](docs/ppi-architecture.svg)
 
-    subgraph ACA["Azure Container Apps, 0-1 replicas"]
-        Auth["Token validation<br/>one allowed user"]
-        Tools["MCP tools"]
-        Calc["Calculations<br/>pure code, no I/O"]
-        Api["Garmin client<br/>throttle, retry, token"]
-        Cache["Parsed activities<br/>in memory, 15 min"]
-    end
-
-    Client -- "OAuth sign-in" --> Entra
-    Client -- "MCP over HTTPS + access token" --> Auth
-    Auth --> Tools
-    Tools --> Calc
-    Tools --> Cache
-    Tools --> Api
-    Api -- "GET JSON and FIT files" --> Garmin
-```
+The sign-in happens when the connector is set up and when the token expires, not for every question.
 
 | Path | Content |
 |---|---|
